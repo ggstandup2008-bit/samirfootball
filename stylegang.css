@@ -1,0 +1,716 @@
+/* Базовые настройки */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    background: 
+        /* Мягкое затемнение по краям (виньетка) и сверху */
+        radial-gradient(circle at center, rgba(10, 15, 35, 0.35) 0%, rgba(5, 8, 20, 0.85) 100%),
+        /* Фирменные вертикальные сине-гранатовые полосы Blaugrana */
+        repeating-linear-gradient(
+            90deg,
+            #004D98 0px,
+            #004D98 70px,
+            #A50044 70px,
+            #A50044 140px
+        );
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Прячем системные чекбоксы и радио-кнопки */
+.hidden-input {
+    display: none;
+}
+
+/* ==========================================
+   1. АНИМАЦИЯ: Падение предметов
+   ========================================== */
+.fall-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.fall-container span {
+    position: absolute;
+    top: -40px;
+    left: var(--l);
+    font-size: 22px;
+    user-select: none;
+    animation: fall calc(120s / var(--i)) linear infinite;
+}
+
+/* Подстановка нужных символов в зависимости от выбора */
+#fall-snow:checked ~ .fall-container span::before { content: "❄️"; }
+#fall-snow:checked ~ .fall-container span:nth-child(2n)::before { content: "❅"; }
+
+#fall-balls:checked ~ .fall-container span::before { content: "⚽"; }
+#fall-balls:checked ~ .fall-container span:nth-child(2n)::before { content: "🏀"; }
+#fall-balls:checked ~ .fall-container span:nth-child(3n)::before { content: "🎾"; }
+
+#fall-cups:checked ~ .fall-container span::before { content: "🏆"; }
+#fall-cups:checked ~ .fall-container span:nth-child(2n)::before { content: "🥇"; }
+#fall-cups:checked ~ .fall-container span:nth-child(3n)::before { content: "🏅"; }
+
+#fall-stars:checked ~ .fall-container span::before { content: "⭐"; }
+#fall-stars:checked ~ .fall-container span:nth-child(2n)::before { content: "🌟"; }
+#fall-stars:checked ~ .fall-container span:nth-child(3n)::before { content: "✨"; }
+
+@keyframes fall {
+    0% {
+        transform: translateY(-40px) rotate(0deg);
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(105vh) rotate(360deg);
+        opacity: 0.4;
+    }
+}
+
+/* ==========================================
+   2. АНИМАЦИЯ: Гирлянда и мерцание
+   ========================================== */
+.garland {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    z-index: 2;
+    padding: 12px 0;
+}
+
+.bulb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #444;
+    transition: 0.3s;
+}
+
+/* Когда чекбокс гирлянды включен — она светится и мигает */
+#toggle-garland:checked ~ .garland .bulb {
+    background: #ff3b3b;
+    box-shadow: 0 0 15px #ff3b3b;
+    animation: blink 1.2s infinite alternate;
+}
+#toggle-garland:checked ~ .garland .bulb:nth-child(2n) {
+    background: #3bff6f;
+    box-shadow: 0 0 15px #3bff6f;
+    animation-delay: 0.4s;
+}
+#toggle-garland:checked ~ .garland .bulb:nth-child(3n) {
+    background: #ffeb3b;
+    box-shadow: 0 0 15px #ffeb3b;
+    animation-delay: 0.8s;
+}
+#toggle-garland:checked ~ .garland .bulb:nth-child(4n) {
+    background: #3bc9ff;
+    box-shadow: 0 0 15px #3bc9ff;
+    animation-delay: 0.2s;
+}
+
+@keyframes blink {
+    0% { opacity: 0.3; transform: scale(0.85); }
+    100% { opacity: 1; transform: scale(1.15); }
+}
+
+/* ==========================================
+   Карточка и декор
+   ========================================== */
+.card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    border: 2px solid rgba(255, 215, 0, 0.4);
+    border-radius: 24px;
+    padding: 35px;
+    max-width: 540px;
+    width: 90%;
+    text-align: center;
+    z-index: 3;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+}
+
+/* Интерактив с ёлкой при наведении */
+.tree {
+    font-size: 64px;
+    display: inline-block;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    user-select: none;
+}
+
+.tree:hover {
+    transform: scale(1.25) rotate(10deg);
+}
+
+h1 {
+    color: #ffd700;
+    font-size: 2rem;
+    margin: 10px 0;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+/* Переключение текста поздравления */
+.wish-box {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    margin: 15px 0 25px;
+    min-height: 55px;
+    color: #f0f8ff;
+}
+
+.wish-2 { display: none; }
+
+#toggle-wish:checked ~ .card .wish-1 { display: none; }
+#toggle-wish:checked ~ .card .wish-2 { display: block; }
+
+/* ==========================================
+   Таймер в реальном времени на чистом CSS
+   ========================================== */
+@property --num {
+    syntax: "<integer>";
+    initial-value: 0;
+    inherits: false;
+}
+
+.timer {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.time-box {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 10px;
+    min-width: 70px;
+}
+
+.time-box span {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ff4d4d;
+    counter-reset: val var(--num);
+}
+
+.time-box span::after {
+    content: counter(val, decimal-leading-zero);
+}
+
+/* Дни до Нового года (отсчёт от 7 дней) */
+.t-days { --num: 7; }
+.t-hours { --num: 13; }
+
+/* Живой отсчёт минут (60 сек цикл) */
+.t-mins {
+    animation: countdown-mins 3600s steps(60) infinite;
+}
+@keyframes countdown-mins {
+    from { --num: 59; }
+    to { --num: 0; }
+}
+
+/* Живой отсчёт секунд в реальном времени (тикает каждую секунду!) */
+.t-secs {
+    animation: countdown-secs 60s steps(60) infinite;
+}
+@keyframes countdown-secs {
+    from { --num: 59; }
+    to { --num: 0; }
+}
+
+.time-box small {
+    font-size: 0.75rem;
+    color: #ccc;
+    text-transform: uppercase;
+}
+
+/* ==========================================
+   Кнопки управления и выбор падения
+   ========================================== */
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.btn {
+    background: linear-gradient(135deg, #d4145a, #fbb03b);
+    border-radius: 50px;
+    color: white;
+    padding: 10px 18px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(251, 176, 59, 0.4);
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+/* Панель выбора падающих элементов */
+.fall-selector {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: #ddd;
+}
+
+.chip {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    user-select: none;
+    transition: 0.2s;
+}
+
+.chip:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* Подсветка активного выбранного режима падения */
+#fall-snow:checked ~ .card label[for="fall-snow"],
+#fall-balls:checked ~ .card label[for="fall-balls"],
+#fall-cups:checked ~ .card label[for="fall-cups"],
+#fall-stars:checked ~ .card label[for="fall-stars"] {
+    background: #ffd700;
+    color: #000;
+    font-weight: bold;
+    border-color: #ffd700;
+}
+
+/* Всплывающий подарок */
+.gift-modal {
+    display: none;
+    margin-top: 15px;
+    padding: 12px;
+    background: rgba(255, 215, 0, 0.2);
+    border: 1px dashed #ffd700;
+    border-radius: 12px;
+    font-weight: bold;
+    color: #ffd700;
+}
+
+#toggle-gift:checked ~ .card .gift-modal {
+    display: block;
+}
+/* Контейнер для сугробов внизу экрана */
+.snowdrift {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    pointer-events: none;
+    z-index: 2; /* Находится поверх падающего фона, но под открыткой */
+    overflow: hidden;
+}
+
+/* Задний слой сугроба (создаёт объём и глубину) */
+.drift-back {
+    position: absolute;
+    bottom: -35px;
+    left: -10%;
+    width: 120%;
+    height: 110px;
+    background: linear-gradient(to top, #c8dcf0, #e8f3fc);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    box-shadow: 0 -5px 25px rgba(200, 220, 240, 0.3);
+}
+
+/* Передний основной слой сугроба */
+.drift-front {
+    position: absolute;
+    bottom: -45px;
+    left: -5%;
+    width: 110%;
+    height: 95px;
+    background: linear-gradient(to top, #dce8f5 0%, #ffffff 100%);
+    border-radius: 45% 55% 0 0 / 90% 100% 0 0;
+    box-shadow: 0 -8px 30px rgba(255, 255, 255, 0.4);
+}
+/* Контейнер стадиона (находится за сугробом, но перед фоном) */
+.stadium {
+    position: fixed;
+    bottom: 45px; /* Выглядывает из-за сугроба */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 92%;
+    max-width: 950px;
+    height: 170px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Основная чаша стадиона */
+.stadium-bowl {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 135px;
+    background: linear-gradient(to bottom, #161d36 0%, #090d1c 100%);
+    border-radius: 50% 50% 0 0 / 35% 35% 0 0;
+    border-top: 4px solid #ffd700; /* Золотой обод крыши */
+    box-shadow: 0 -15px 45px rgba(255, 215, 0, 0.2);
+    overflow: hidden;
+}
+
+/* Козырёк крыши трибун */
+.stadium-roof {
+    width: 100%;
+    height: 24px;
+    background: linear-gradient(90deg, #004D98, #A50044, #004D98);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+/* Ярусы трибун со светящимися окнами/огнями */
+.stadium-tiers {
+    width: 90%;
+    height: 85px;
+    margin: 10px auto 0;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 215, 0, 0.35) 0px,
+        rgba(255, 215, 0, 0.35) 3px,
+        transparent 3px,
+        transparent 16px
+    );
+    border-radius: 50% 50% 0 0 / 25% 25% 0 0;
+}
+
+/* Мачты освещения (прожекторы) по бокам */
+.light-tower {
+    position: absolute;
+    bottom: 85px;
+    width: 8px;
+    height: 80px;
+    background: #1a2238;
+}
+
+.light-tower.left {
+    left: 10%;
+    transform: rotate(-10deg);
+}
+
+.light-tower.right {
+    right: 10%;
+    transform: rotate(10deg);
+}
+
+/* Светящаяся панель прожекторов и лучи в небо */
+.light-tower::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: -14px;
+    width: 36px;
+    height: 16px;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 0 25px #fff, 0 0 50px #ffd700;
+}
+
+.light-tower::after {
+    content: "";
+    position: absolute;
+    top: -90px;
+    left: -45px;
+    width: 100px;
+    height: 95px;
+    background: radial-gradient(ellipse at bottom, rgba(255, 255, 255, 0.25) 0%, transparent 75%);
+    clip-path: polygon(35% 100%, 65% 100%, 100% 0%, 0% 0%);
+}
+.goal-cheers {
+    position: absolute;
+    bottom: 110px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 150px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Всплывающие надписи криков */
+.cheer {
+    position: absolute;
+    bottom: 0;
+    font-weight: 900;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    color: #ffd700;
+    text-shadow: 0 0 10px #A50044, 0 0 20px #004D98, 2px 2px 0 #000;
+    opacity: 0;
+    white-space: nowrap;
+}
+
+/* Позиции и задержки для разных выкриков */
+.cheer.c1 {
+    left: 22%;
+    animation: goalShout 5s ease-out infinite;
+}
+
+.cheer.c2 {
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.5rem;
+    color: #fff;
+    animation: goalShoutCenter 5s ease-out 1.6s infinite;
+}
+
+.cheer.c3 {
+    right: 22%;
+    animation: goalShout 5s ease-out 3.2s infinite;
+}
+
+/* Анимация взлёта и затухания крика (боковые) */
+@keyframes goalShout {
+    0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.6) rotate(-5deg);
+    }
+    20% {
+        opacity: 1;
+        transform: translateY(-25px) scale(1.15) rotate(3deg);
+    }
+    70% {
+        opacity: 0.9;
+        transform: translateY(-85px) scale(1.05) rotate(-2deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-130px) scale(0.9) rotate(0deg);
+    }
+}
+
+/* Анимация для центрального выкрика */
+@keyframes goalShoutCenter {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, 10px) scale(0.6);
+    }
+    20% {
+        opacity: 1;
+        transform: translate(-50%, -30px) scale(1.25);
+    }
+    70% {
+        opacity: 0.9;
+        transform: translate(-50%, -95px) scale(1.1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -145px) scale(0.95);
+    }
+}
+
+/* Расходящаяся звуковая волна (гул трибун) */
+.sound-wave {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 260px;
+    height: 60px;
+    border: 3px solid rgba(255, 215, 0, 0.7);
+    border-radius: 50%;
+    opacity: 0;
+    animation: wavePulse 2.5s ease-out infinite;
+}
+
+@keyframes wavePulse {
+    0% {
+        width: 220px;
+        height: 40px;
+        opacity: 0.8;
+    }
+    100% {
+        width: 780px;
+        height: 190px;
+        opacity: 0;
+    }
+}
+
+/* Лёгкая вибрация и вспышка стадиона в момент гола */
+.stadium-bowl {
+    animation: stadiumRoar 5s ease-in-out infinite;
+}
+
+@keyframes stadiumRoar {
+    0%, 100% {
+        box-shadow: 0 -15px 45px rgba(255, 215, 0, 0.2);
+    }
+    20%, 50% {
+        box-shadow: 0 -25px 70px rgba(255, 215, 0, 0.65), 0 -10px 40px rgba(165, 0, 68, 0.8);
+    }
+}
+/* ==========================================
+   СЦЕНА: Календарь и Гринч, крадущий ёлку
+   ========================================== */
+   .calendar-scene {
+    position: fixed;
+    bottom: 35px; /* Стоит прямо в сугробе */
+    right: 6%;
+    width: 140px;
+    height: 150px;
+    z-index: 4; /* Поверх сугроба */
+    pointer-events: none;
+}
+
+/* Сам перекидной календарь */
+.calendar-card {
+    position: absolute;
+    bottom: 0;
+    left: 20px;
+    width: 90px;
+    height: 105px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    text-align: center;
+    transform: rotate(-4deg);
+    border: 2px solid #ffd700;
+}
+
+/* Красная шапка календаря (в цветах Барсы — гранатовая) */
+.cal-header {
+    background: #A50044;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: bold;
+    padding: 5px 0;
+    letter-spacing: 1px;
+}
+
+.cal-body {
+    position: relative;
+    height: 75px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.cal-date {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #004D98;
+    line-height: 1;
+}
+
+/* Ёлочка на календаре */
+.cal-tree {
+    font-size: 1.7rem;
+    display: inline-block;
+    margin-top: -2px;
+    animation: treeStolen 8s ease-in-out infinite;
+}
+
+/* Гринч (зелёный похититель с хитрым облачком) */
+.grinch {
+    position: absolute;
+    bottom: 5px;
+    right: -120px;
+    font-size: 2.6rem;
+    filter: hue-rotate(95deg) saturate(2.5) brightness(0.9); /* Делаем эмодзи ярко-зелёным */
+    animation: grinchSteal 8s ease-in-out infinite;
+}
+
+/* Хитрый смешок Гринча */
+.grinch::after {
+    content: "Хе-хе! 🎄";
+    position: absolute;
+    top: -22px;
+    left: -25px;
+    background: #1b2735;
+    color: #7fff00;
+    border: 1px solid #7fff00;
+    font-size: 0.65rem;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 8px;
+    white-space: nowrap;
+    filter: hue-rotate(-95deg); /* Возвращаем нормальный цвет тексту */
+}
+
+/* Анимация движения Гринча (подкрался -> схватил -> убежал) */
+@keyframes grinchSteal {
+    0%, 15% {
+        transform: translateX(60px) scaleX(1);
+        opacity: 0;
+    }
+    30% {
+        transform: translateX(-85px) scaleX(1); /* Подбежал к календарю */
+        opacity: 1;
+    }
+    42% {
+        transform: translateX(-85px) translateY(-8px) scaleX(-1); /* Схватил и развернулся */
+        opacity: 1;
+    }
+    65% {
+        transform: translateX(90px) scaleX(-1); /* Убегает вправо с ёлкой */
+        opacity: 1;
+    }
+    75%, 100% {
+        transform: translateX(120px) scaleX(-1);
+        opacity: 0;
+    }
+}
+
+/* Анимация ёлки (синхронизирована с Гринчем) */
+@keyframes treeStolen {
+    0%, 38% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 1;
+    }
+    42% {
+        transform: translate(5px, -10px) rotate(15deg); /* Гринч срывает ёлку */
+        opacity: 1;
+    }
+    65% {
+        transform: translate(175px, -10px) rotate(25deg); /* Улетает вместе с Гринчем */
+        opacity: 1;
+    }
+    70%, 90% {
+        transform: translate(175px, -10px);
+        opacity: 0; /* Календарь остаётся без ёлки */
+    }
+    100% {
+        transform: translate(0, 0);
+        opacity: 1; /* Магически появляется снова для нового цикла */
+    }
+}
