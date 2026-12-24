@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="stylegang.css">
+</head>
+<body>
+      <!-- Скрытые переключатели для интерактивов без JS -->
+      <input type="checkbox" id="toggle-garland" class="hidden-input" checked>
+      <input type="checkbox" id="toggle-gift" class="hidden-input">
+      <input type="checkbox" id="toggle-wish" class="hidden-input">
+  
+      <!-- Переключатели типа падающих предметов (Интерактив 4) -->
+      <input type="radio" name="fall" id="fall-snow" class="hidden-input" checked>
+      <input type="radio" name="fall" id="fall-balls" class="hidden-input">
+      <input type="radio" name="fall" id="fall-cups" class="hidden-input">
+      <input type="radio" name="fall" id="fall-stars" class="hidden-input">
+  
+      <!-- Декор: Гирлянда (15 лампочек) -->
+      <div class="garland">
+          <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+          <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+          <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+          <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+          <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+      </div>
+  
+      <!-- Декор: Падающие предметы (20 элементов с разной скоростью) -->
+      <div class="fall-container">
+          <span style="--i:11; --l:5%;"></span>
+          <span style="--i:18; --l:12%;"></span>
+          <span style="--i:14; --l:20%;"></span>
+          <span style="--i:22; --l:28%;"></span>
+          <span style="--i:16; --l:35%;"></span>
+          <span style="--i:25; --l:42%;"></span>
+          <span style="--i:13; --l:50%;"></span>
+          <span style="--i:19; --l:58%;"></span>
+          <span style="--i:15; --l:65%;"></span>
+          <span style="--i:21; --l:73%;"></span>
+          <span style="--i:17; --l:81%;"></span>
+          <span style="--i:24; --l:89%;"></span>
+          <span style="--i:12; --l:95%;"></span>
+          <span style="--i:20; --l:16%;"></span>
+          <span style="--i:23; --l:47%;"></span>
+          <span style="--i:15; --l:77%;"></span>
+      </div>
+  
+      <!-- Основная открытка -->
+      <div class="card">
+          <!-- ИНТЕРАКТИВ 1: Наведение / удержание на ёлке меняет её вид -->
+          <div class="tree" title="Наведи на меня!">🎄</div>
+          
+          <h1>С Новым Годом!</h1>
+          
+          <!-- Текст поздравления (меняется по кнопке) -->
+          <div class="wish-box">
+              <p class="wish-1">Пусть этот год принесёт море счастья, ярких побед и исполнения самых заветных желаний!</p>
+              <p class="wish-2">Желаю крепкого здоровья, уютных вечеров, удачи во всех делах и настоящего волшебства!</p>
+          </div>
+  
+          <!-- Таймер обратного отсчёта на чистом CSS -->
+          <div class="timer">
+              <div class="time-box"><span class="t-days"></span><small>Дней</small></div>
+              <div class="time-box"><span class="t-hours"></span><small>Часов</small></div>
+              <div class="time-box"><span class="t-mins"></span><small>Минут</small></div>
+              <div class="time-box"><span class="t-secs"></span><small>Секунд</small></div>
+          </div>
+  
+          <!-- Панель управления интерактивами -->
+          <div class="controls">
+              <!-- ИНТЕРАКТИВ 2: Смена пожелания -->
+              <label for="toggle-wish" class="btn">✨ Пожелание</label>
+              
+              <!-- ИНТЕРАКТИВ 3: Вкл/выкл гирлянду -->
+              <label for="toggle-garland" class="btn">💡 Гирлянда</label>
+              
+              <!-- ИНТЕРАКТИВ 4: Открыть/закрыть подарок -->
+              <label for="toggle-gift" class="btn">🎁 Подарок</label>
+          </div>
+  
+          <!-- ИНТЕРАКТИВ 5: Выбор что падает (Снег, Мячи, Кубки, Звёзды) -->
+          <div class="fall-selector">
+              <span>Падает:</span>
+              <label for="fall-snow" class="chip">❄️ Снег</label>
+              <label for="fall-balls" class="chip">⚽ Мячи</label>
+              <label for="fall-cups" class="chip">🏆 Кубки</label>
+              <label for="fall-stars" class="chip">⭐ Звёзды</label>
+          </div>
+  
+          <!-- Скрытый блок с подарком -->
+          <div class="gift-modal">
+              🎉 Ваш подарок: Билет в путешествие мечты и мешок удачи!
+          </div>
+      </div>
+      <!-- Новогодний сугроб внизу экрана -->
+<div class="snowdrift">
+    <div class="drift-back"></div>
+    <div class="drift-front"></div>
+</div>
+<div class="stadium">
+    <div class="light-tower left"></div>
+    <div class="light-tower right"></div>
+    <div class="stadium-bowl">
+        <div class="stadium-roof"></div>
+        <div class="stadium-tiers"></div>
+    </div>
+</div>
+<div class="stadium">
+    <div class="light-tower left"></div>
+    <div class="light-tower right"></div>
+    
+    <!-- АНИМАЦИЯ: Крики "ГОООЛ!" и звуковые волны со стадиона -->
+    <div class="goal-cheers">
+        <span class="cheer c1">ГОООЛ! ⚽</span>
+        <span class="cheer c2">VISCA BARÇA! 🔥</span>
+        <span class="cheer c3">ГООООЛ!! 🎉</span>
+        <div class="sound-wave"></div>
+    </div>
+
+    <div class="stadium-bowl">
+        <div class="stadium-roof"></div>
+        <div class="stadium-tiers"></div>
+    </div>
+</div>
+<div class="calendar-scene">
+    <div class="calendar-card">
+        <div class="cal-header">ДЕКАБРЬ</div>
+        <div class="cal-body">
+            <span class="cal-date">31</span>
+            <!-- Ёлка, которая стоит на календаре -->
+            <span class="cal-tree">🎄</span>
+        </div>
+    </div>
+    <!-- Гринч, который выбегает и крадёт ёлку -->
+    <div class="grinch"><img src="гринч-Photoroom.png" height="250px" width="250px"></div>
+</div>
+  
+    
+</body>
+</html>
